@@ -1,8 +1,10 @@
 package com.gp.question_service.model;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class QuestionWrapper {
     private Integer id;
     private String questionTitle;
@@ -19,4 +21,6 @@ public class QuestionWrapper {
         this.option3 = option3;
         this.option4 = option4;
     }
+
+
 }

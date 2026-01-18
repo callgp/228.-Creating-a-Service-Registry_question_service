@@ -15,10 +15,10 @@ public interface QuestionDao extends JpaRepository<Question, Integer> {
 
 
    // @Query(value="SELECT * FROM question q where q.category=:category ORDER BY RANDOM() LIMIT :numQ",nativeQuery = true)
-   @Query(value="SELECT * FROM question q WHERE LOWER(q.category) = LOWER(:category) ORDER BY RANDOM() LIMIT :numQ", nativeQuery = true)
+   @Query(value="SELECT q.id FROM question q WHERE LOWER(q.category) = LOWER(:category) ORDER BY RANDOM() LIMIT :numQ", nativeQuery = true)
   // List<Question> findRandomQuestionsByCategory(@Param("category") String category, @Param("numQ") int numQ);
-    List<Question> findRandomQuestionsByCategory(@Param("category") String category, @Param("numQ")  int numQ);
-
+    //List<Integer> findRandomQuestionsByCategory(@Param("category") String category, @Param("numQ")  int numQ);
+   List<Integer> findRandomQuestionsByCategory(String category,  int numQ);
 //    public void getAllQuestions() {
 //    }
 }
